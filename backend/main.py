@@ -13,9 +13,6 @@ from config import settings
 from database import engine, Base
 from routes import predict, history, info
 
-# Initialize database schemas (auto-creates tables if they don't exist)
-Base.metadata.create_all(bind=engine)
-
 # Initialize FastAPI App
 app = FastAPI(
     title="AI Animal Species Classification API",
@@ -37,8 +34,16 @@ app.add_middleware(
 def startup_event():
     """
     Code block run prior to receiving requests. 
-    Verifies that the animal classifier weights and metrics are available.
+    Verifies database connection and that the animal classifier weights and metrics are available.
     """
+    print("Initializing database schemas...")
+    try:
+        Base.metadata.create_all(bind=engine)
+        print("Database schemas initialized successfully.")
+    except Exception as e:
+        print(f"Database initialization failed: {str(e)}")
+        # If SQLite fails or PostgreSQL is down, we still want the API to start in degraded mode
+        
     print("Checking model weight files...")
     workspace_root = Path(__file__).resolve().parent.parent
     model_path = workspace_root / "model" / "animal_model.pth"
