@@ -139,5 +139,23 @@ export function downloadPredictionPDF(result: PredictionResult): void {
 
   // Save PDF file
   const filename = `Wildlife_Observation_${result.common_name.replace(/\s+/g, '_')}_${result.id}.pdf`;
-  doc.save(filename);
+  
+  // Custom download approach to ensure the filename is respected in Chrome/Edge on Vercel
+  try {
+    const pdfBlob = doc.output('blob');
+    const blobUrl = URL.createObjectURL(pdfBlob);
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    // Revoke the Object URL after a delay so the browser can start the download
+    setTimeout(() => {
+      URL.revokeObjectURL(blobUrl);
+    }, 1000);
+  } catch (error) {
+    console.error('Failed to download PDF using custom method, falling back to jsPDF save:', error);
+    doc.save(filename);
+  }
 }
