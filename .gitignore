@@ -1,0 +1,43 @@
+# Virtual Environment
+venv/
+.venv/
+ENV/
+env/
+
+# Node modules & frontend builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.svelte-kit/
+frontend/.next/
+frontend/out/
+
+# Python Cache & compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Model weight files & large assets
+model/*.pth
+model/metrics.json
+
+# Local Databases
+*.db
+*.sqlite3
+
+# Environment credentials & local configs
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Operating System specific files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary upload directories
+backend/temp_uploads/

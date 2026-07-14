@@ -1,0 +1,5 @@
+# Ignore all downloaded Kaggle dataset folders
+/*/
+
+# Ignore ZIP archives
+*.zip

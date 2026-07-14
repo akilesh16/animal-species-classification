@@ -1,0 +1,14 @@
+{
+  "name": "ai-animal-species-classification-root",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "install": "npm install --prefix frontend",
+    "dev": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "backend:dev": "python -m uvicorn backend.main:app --reload"
+  }
+}
